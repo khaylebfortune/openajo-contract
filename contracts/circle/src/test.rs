@@ -467,7 +467,7 @@ fn contribute_on_open_circle_panics_bad_status() {
     // Circle is Open (only two of the three required members have joined).
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     // contribute must reject the call because the circle is not yet Active.
     f.client.contribute(&id, a);
@@ -1752,7 +1752,7 @@ fn remove_member_refunds_exactly_and_preserves_order() {
     let d = funded_member(&f);
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &4, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &4, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.join(&id, c);
     assert_eq!(f.token.balance(&f.client.address), 3 * DEPOSIT);
@@ -1789,7 +1789,7 @@ fn remove_member_emits_event() {
     let [a, b, _] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.remove_member(&id, a, b);
 
@@ -1818,7 +1818,7 @@ fn remove_member_requires_creator_auth() {
     let [a, b, _] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.remove_member(&id, a, b);
     // The refund is sent by the contract itself, so only the creator's
@@ -1844,7 +1844,7 @@ fn non_creator_remove_member_panics_not_creator() {
     let [a, b, c] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.join(&id, c);
     f.client.remove_member(&id, b, c);
@@ -1866,7 +1866,7 @@ fn creator_cannot_remove_self() {
     let [a, b, _] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.remove_member(&id, a, a);
 }
@@ -1878,7 +1878,7 @@ fn remove_member_non_member_panics_not_member() {
     let [a, b, c] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.remove_member(&id, a, c);
 }
@@ -2484,7 +2484,7 @@ fn create_circle_extends_persistent_ttl() {
     let a = &f.members[0];
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     for key in [
         crate::types::DataKey::Circle(id),
         crate::types::DataKey::Members(id),
@@ -2508,7 +2508,7 @@ fn join_extends_persistent_ttl() {
     let [a, b, _] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     for key in [
         crate::types::DataKey::Circle(id),
@@ -2529,7 +2529,7 @@ fn leave_extends_persistent_ttl() {
     let [a, b, _] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.leave(&id, b);
     let key = crate::types::DataKey::Members(id);
@@ -2546,7 +2546,7 @@ fn cancel_extends_persistent_ttl() {
     let [a, b, _] = &f.members;
     let id = f
         .client
-        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD);
+        .create_circle(a, &f.token.address, &CONTRIB, &DEPOSIT, &3, &PERIOD, &None, &0u64);
     f.client.join(&id, b);
     f.client.cancel(&id, a);
     for key in [

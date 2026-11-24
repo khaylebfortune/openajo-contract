@@ -20,7 +20,8 @@ mod validation;
 
 use errors::Error;
 use soroban_sdk::{
-    contract, contractclient, contractimpl, panic_with_error, token, vec, Address, BytesN, Env, Vec,
+    contract, contractclient, contractimpl, panic_with_error, token, vec, Address, BytesN, Env,
+    String, Vec,
 };
 use ttl_helpers::{extend_instance, extend_persistent};
 use types::{Circle, CircleStatus, DataKey, GlobalConfig, MemberState};
